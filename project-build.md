@@ -68,11 +68,11 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** a real lesson loads from JSON and shows on screen.
 
-- [ ] Load the lesson JSON file with `fetch`
-- [ ] Display each word/phrase with its English translation
-- [ ] Display the cultural note
-- [ ] Check that Yoruba tone marks and underdots (e.g. ẹ, ọ, ṣ, à, é) display correctly in the chosen font
-- [ ] Load the lesson list from the content files instead of hard-coding it
+- [x] Load the lesson JSON file with `fetch`
+- [x] Display each word/phrase with its English translation
+- [x] Display the cultural note
+- [x] Check that Yoruba tone marks and underdots (e.g. ẹ, ọ, ṣ, à, é) display correctly in the chosen font (checked on Windows/Edge; recheck on phones with `dev/font-check.html`)
+- [x] Load the lesson list from the content files instead of hard-coding it
 
 **Done when:** the lesson from Stage 2 shows correctly with all tone marks, and adding a second lesson file makes it appear in the list without code changes.
 

@@ -5,16 +5,19 @@
     {
       "id": "beginner",
       "title": "Beginner",
+      "description": "New to Yoruba? Start here.",
       "lessons": ["greetings"]
     },
     {
       "id": "intermediate",
       "title": "Intermediate",
+      "description": "You understand some Yoruba and want to build on it.",
       "lessons": []
     },
     {
       "id": "advanced",
       "title": "Advanced",
+      "description": "You can hold a conversation and want to go deeper.",
       "lessons": []
     }
   ]

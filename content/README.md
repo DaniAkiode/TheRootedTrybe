@@ -39,9 +39,20 @@ Example: adding a `family` lesson to Beginner.
 {
   "id": "beginner",
   "title": "Beginner",
+  "description": "New to Yoruba? Start here.",
   "lessons": ["greetings", "family"]
 }
 ```
+
+## Checking your lesson
+
+Run the site locally (see the main README) and open the lesson in the app. If something is wrong with the file, the app shows a "Something went wrong" screen that says what to fix, for example:
+
+- `... isn't valid JSON` means a quote or comma is missing or extra.
+- `"yoruba" is missing` means an item has no Yoruba text.
+- `"id" should be "family" to match the file name` means the `id` inside the file and the file name are different.
+
+A lesson that isn't listed in `index.json` won't appear in the app at all.
 
 ## Lesson file fields
 

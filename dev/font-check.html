@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Font check - Trybal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .sample { font-size: 2rem; line-height: 1.6; margin: 0.25rem 0 1rem; }
+    .sample-lg { font-size: 3rem; }
+    .label { margin: 0; color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Yoruba font check</h1>
+    <p class="muted">
+      Developer page, not part of the app. Open it on each device/browser and check that every
+      tone mark sits directly above its letter, every underdot sits directly below, and letters with
+      both (e.g. ọ̀, ẹ́) show both marks clearly without overlapping or showing boxes.
+    </p>
+
+    <p class="label">Underdots</p>
+    <p class="sample" lang="yo">ẹ ọ ṣ &nbsp; Ẹ Ọ Ṣ</p>
+
+    <p class="label">High tone</p>
+    <p class="sample" lang="yo">á é ẹ́ í ó ọ́ ú ń &nbsp; Á É Ẹ́ Í Ó Ọ́ Ú</p>
+
+    <p class="label">Low tone</p>
+    <p class="sample" lang="yo">à è ẹ̀ ì ò ọ̀ ù ǹ &nbsp; À È Ẹ̀ Ì Ò Ọ̀ Ù</p>
+
+    <p class="label">Large, to spot overlaps</p>
+    <p class="sample sample-lg" lang="yo">ẹ́ ẹ̀ ọ́ ọ̀ ṣ ń ǹ</p>
+
+    <p class="label">Same letters inside a lesson word card</p>
+    <ul class="word-list">
+      <li class="word-card">
+        <p class="word-yoruba" lang="yo">ẹ́ ọ̀ ṣ à é ń</p>
+        <p class="word-english">English translation</p>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
