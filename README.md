@@ -15,6 +15,8 @@ content/yoruba/     Lesson content (JSON)
 audio/yoruba/       Pronunciation recordings
 ```
 
+To add or edit lessons, see [content/README.md](content/README.md).
+
 ## Running locally
 
 The site is plain HTML, CSS and JavaScript, so there is no build step. You do need a local web server: later stages load lesson files with `fetch`, which doesn't work if you open `index.html` straight from your file explorer.

@@ -1,0 +1,44 @@
+{
+  "id": "greetings",
+  "language": "yoruba",
+  "level": "beginner",
+  "title": "Greetings",
+  "description": "TODO: one sentence on what this lesson teaches",
+  "items": [
+    {
+      "id": "good-morning",
+      "yoruba": "TODO",
+      "english": "Good morning",
+      "audio": "good-morning.mp3",
+      "note": ""
+    },
+    {
+      "id": "good-afternoon",
+      "yoruba": "TODO",
+      "english": "Good afternoon",
+      "audio": "good-afternoon.mp3",
+      "note": ""
+    },
+    {
+      "id": "good-evening",
+      "yoruba": "TODO",
+      "english": "Good evening",
+      "audio": "good-evening.mp3",
+      "note": ""
+    },
+    {
+      "id": "welcome",
+      "yoruba": "TODO",
+      "english": "Welcome",
+      "audio": "welcome.mp3",
+      "note": ""
+    }
+  ],
+  "culture": {
+    "title": "TODO: cultural note title",
+    "body": [
+      "TODO: first paragraph of the cultural note",
+      "TODO: second paragraph (optional, delete if not needed)"
+    ]
+  }
+}

@@ -39,12 +39,12 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** decide how a lesson is stored, before writing any code that reads it.
 
-- [ ] Design the JSON shape of a lesson: title, level, words/phrases, English translation, audio file name, cultural note
-- [ ] Design the JSON shape of quiz questions and flashcards (or decide that both are built from the lesson's words)
-- [ ] Decide on audio file format and naming (e.g. `.mp3`, `audio/yoruba/beginner/greetings/e-kaaro.mp3`)
-- [ ] Write **one** real Beginner lesson in this format, with correct tone marks
-- [ ] Record the audio for that one lesson
-- [ ] Write a short `content/README.md` so you (or a native speaker) know how to add new lessons
+- [x] Design the JSON shape of a lesson: title, level, words/phrases, English translation, audio file name, cultural note
+- [x] Design the JSON shape of quiz questions and flashcards (decided: both are built automatically from the lesson's words)
+- [x] Decide on audio file format and naming (`.mp3`, `audio/yoruba/<level>/<lesson-id>/<item-id>.mp3`)
+- [ ] Write **one** real Beginner lesson in this format, with correct tone marks (template ready: fill in the `TODO`s in `content/yoruba/beginner/greetings.json`)
+- [ ] Record the audio for that one lesson (into `audio/yoruba/beginner/greetings/`)
+- [x] Write a short `content/README.md` so you (or a native speaker) know how to add new lessons
 
 **Done when:** one complete lesson exists as a JSON file, with its audio files, and the format is written down.
 

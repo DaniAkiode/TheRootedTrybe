@@ -1,0 +1,21 @@
+{
+  "language": "yoruba",
+  "name": "Yoruba",
+  "levels": [
+    {
+      "id": "beginner",
+      "title": "Beginner",
+      "lessons": ["greetings"]
+    },
+    {
+      "id": "intermediate",
+      "title": "Intermediate",
+      "lessons": []
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced",
+      "lessons": []
+    }
+  ]
+}
