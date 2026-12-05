@@ -23,10 +23,10 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** an empty site that is live on the internet.
 
-- [ ] Create the folder structure (`index.html`, `css/`, `js/`, `content/yoruba/`, `audio/yoruba/`)
-- [ ] Add a basic `index.html` with the Trybal name
-- [ ] Add a `README.md` explaining how to run the site locally
-- [ ] Make the first git commit and push it to GitHub
+- [x] Create the folder structure (`index.html`, `css/`, `js/`, `content/yoruba/`, `audio/yoruba/`)
+- [x] Add a basic `index.html` with the Trybal name
+- [x] Add a `README.md` explaining how to run the site locally
+- [x] Make the first git commit and push it to GitHub
 - [ ] Connect the repo to Vercel and deploy
 
 **Done when:** the Vercel URL shows a "Trybal" page, and pushing a change updates it automatically.
