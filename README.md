@@ -22,6 +22,12 @@ The site is plain HTML, CSS and JavaScript, so there is no build step. You do ne
 From the project folder, run **one** of these:
 
 ```
+vercel dev
+```
+
+or
+
+```
 npx serve .
 ```
 
@@ -35,4 +41,4 @@ Then open the address it prints (for example http://localhost:3000 or http://loc
 
 ## Deployment
 
-The site is hosted on Vercel. Every push to `main` on GitHub deploys automatically.
+The site will be hosted on Vercel (project: `trybal`). Deployment is set up at launch (Stage 11 of the build plan). Until then, pushes to GitHub do not deploy.

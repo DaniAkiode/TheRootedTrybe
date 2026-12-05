@@ -21,15 +21,17 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 ## Stage 1 - Project setup
 
-**Goal:** an empty site that is live on the internet.
+**Goal:** an empty site that runs locally.
 
 - [x] Create the folder structure (`index.html`, `css/`, `js/`, `content/yoruba/`, `audio/yoruba/`)
 - [x] Add a basic `index.html` with the Trybal name
 - [x] Add a `README.md` explaining how to run the site locally
 - [x] Make the first git commit and push it to GitHub
-- [ ] Connect the repo to Vercel and deploy
+- [x] Link the folder to a Vercel project (`trybal`) and run it locally with `vercel dev`
 
-**Done when:** the Vercel URL shows a "Trybal" page, and pushing a change updates it automatically.
+**Done when:** `vercel dev` shows a "Trybal" page in the browser.
+
+> Deployment is left until Stage 11. The Vercel project exists but is not connected to the GitHub repo yet, so pushes do not deploy.
 
 ---
 
@@ -161,6 +163,8 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** Trybal (Yoruba) is publicly available.
 
+- [ ] Connect the GitHub repo to the `trybal` Vercel project and deploy
+- [ ] Check that pushing to `main` updates the live site automatically
 - [ ] Final check that all lessons, audio and quizzes work on the live site
 - [ ] Add a page title, description and favicon
 - [ ] Optional: connect a custom domain on Vercel
