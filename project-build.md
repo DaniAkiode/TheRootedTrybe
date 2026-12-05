@@ -54,11 +54,11 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** you can click through the app's screens, even with placeholder content.
 
-- [ ] Home screen: what Trybal is, plus a "Start learning" button
-- [ ] Level select screen: Beginner / Intermediate / Advanced
-- [ ] Lesson list screen for a level
-- [ ] Empty lesson screen
-- [ ] Navigation between screens works, including going back
+- [x] Home screen: what Trybal is, plus a "Start learning" button
+- [x] Level select screen: Beginner / Intermediate / Advanced
+- [x] Lesson list screen for a level
+- [x] Empty lesson screen
+- [x] Navigation between screens works, including going back
 
 **Done when:** you can go Home → pick a level → see a lesson list → open a lesson → go back.
 
