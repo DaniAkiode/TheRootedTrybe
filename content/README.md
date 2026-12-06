@@ -25,6 +25,12 @@ audio/
 
 Quizzes and flashcards are **built automatically** from each lesson's words and phrases. There are no separate quiz or flashcard files to write.
 
+How the quiz uses your lesson:
+- Each word becomes one question (up to 10 per quiz). The wrong answers are other words from the same lesson, so give every word a **different** English meaning and Yoruba text.
+- "Listen and choose" questions are only used for words whose audio file exists, so a lesson works with or without recordings.
+
+How flashcards use your lesson: one card per word, with the Yoruba on the front and the English plus the word's `note` on the back.
+
 ## Adding a new lesson: step by step
 
 1. **Pick a lesson id.** Lowercase English letters, numbers and hyphens only, e.g. `family`, `numbers-1-10`, `at-the-market`. It must be unique within its level.

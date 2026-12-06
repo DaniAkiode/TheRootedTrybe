@@ -94,11 +94,11 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** a short quiz at the end of each lesson checks understanding.
 
-- [ ] Quiz screen reached from the end of a lesson
-- [ ] Multiple-choice questions (e.g. "What does *Ẹ káàárọ̀* mean?" and the reverse, English → Yoruba)
-- [ ] Optional: "Listen and choose" questions using the audio
-- [ ] Show right/wrong feedback after each answer
-- [ ] Show a score at the end, with options to retry or continue
+- [x] Quiz screen reached from the end of a lesson
+- [x] Multiple-choice questions (e.g. "What does *Ẹ káàárọ̀* mean?" and the reverse, English → Yoruba)
+- [x] Optional: "Listen and choose" questions using the audio (only for words whose recording exists)
+- [x] Show right/wrong feedback after each answer
+- [x] Show a score at the end, with options to retry or continue
 
 > Tip: use multiple choice rather than typed answers for now. Typing Yoruba tone marks on a normal keyboard is hard, and comparing typed answers is fiddly.
 
@@ -110,10 +110,10 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** learners can review vocabulary from lessons they've done.
 
-- [ ] Flashcard screen: Yoruba on the front, English (and cultural note) on the back
-- [ ] Tap/click to flip, with a play-audio button on the card
-- [ ] Next/previous card controls
-- [ ] Optional: shuffle, and "I knew this / I didn't" buttons
+- [x] Flashcard screen: Yoruba on the front, English (and the word's note) on the back
+- [x] Tap/click to flip, with a play-audio button on the card
+- [x] Next/previous card controls (plus left/right arrow keys)
+- [x] Optional: shuffle, and "I knew this / I didn't" buttons ("Got it" / "Still learning", with a review of the cards still being learned)
 
 **Done when:** you can review all the words from a lesson as flashcards, with audio.
 

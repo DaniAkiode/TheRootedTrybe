@@ -262,6 +262,394 @@ h2 {
   margin-top: 0;
 }
 
+/* ---------- Lesson actions ---------- */
+
+.lesson-actions {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eadfcf;
+  text-align: center;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+button.button {
+  border: none;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-secondary {
+  background: #fff;
+  color: #8a3b12;
+  box-shadow: inset 0 0 0 2px #8a3b12;
+}
+
+.button-secondary:hover {
+  background: #f6ede1;
+}
+
+button.button:focus-visible {
+  outline: 3px solid #8a3b12;
+  outline-offset: 2px;
+}
+
+/* ---------- Quiz ---------- */
+
+.quiz-progress h2 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+  color: #666;
+}
+
+.quiz-progress h2:focus {
+  outline: none;
+}
+
+.progress-bar {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #eadfcf;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #8a3b12;
+  transition: width 0.3s ease;
+}
+
+.quiz-instruction {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.quiz-prompt {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  min-height: 3.5rem;
+}
+
+.quiz-word {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.play-button-large {
+  min-height: 3.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+.play-button-large .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.quiz-options {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quiz-option {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #eadfcf;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: #8a3b12;
+}
+
+.quiz-option:focus-visible {
+  outline: 3px solid #8a3b12;
+  outline-offset: 2px;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+  color: inherit;
+}
+
+.quiz-option.is-correct {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+
+.quiz-option.is-correct::after {
+  content: " ✓";
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.quiz-option.is-wrong {
+  border-color: #c62828;
+  background: #fdecea;
+}
+
+.quiz-option.is-wrong::after {
+  content: " ✗";
+  color: #c62828;
+  font-weight: 700;
+}
+
+.quiz-feedback p {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.feedback-correct {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.feedback-wrong {
+  background: #fdecea;
+  color: #8e1c1c;
+}
+
+.quiz-pair {
+  display: inline-block;
+}
+
+.quiz-next {
+  margin-top: 1.25rem;
+}
+
+.quiz-results {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.quiz-results h2 {
+  font-size: 1.75rem;
+}
+
+.quiz-results h2:focus {
+  outline: none;
+}
+
+/* ---------- Flashcards ---------- */
+
+.flashcard-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.flashcard-count {
+  margin: 0;
+  font-weight: 600;
+  color: #666;
+}
+
+.link-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.25rem;
+  border: none;
+  background: none;
+  color: #8a3b12;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.flashcard {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+.flashcard:focus-visible {
+  outline: 3px solid #8a3b12;
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+
+/* Both faces sit in the same grid cell, so the card is as tall as the
+   taller face. The inner part rotates to show the back. */
+.flashcard-inner {
+  display: grid;
+  transition: transform 0.45s ease;
+  transform-style: preserve-3d;
+}
+
+.flashcard.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 15rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid #eadfcf;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: #f6ede1;
+}
+
+.flashcard-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8a3b12;
+}
+
+.flashcard-text {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-hint {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.flashcard-small {
+  font-size: 1.125rem;
+  color: #555;
+}
+
+.flashcard-note {
+  max-width: 28rem;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* People who ask their device for less motion get an instant flip. */
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition: none;
+  }
+}
+
+.flashcard-audio {
+  display: flex;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+}
+
+.flashcard-marks {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.flashcard-marks p {
+  margin: 0 0 0.5rem;
+}
+
+.flashcard-marks[hidden] {
+  display: none;
+}
+
+.button.is-selected {
+  box-shadow: 0 0 0 3px #f2c94c;
+}
+
+.flashcard-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.nav-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #eadfcf;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-button:hover:not(:disabled) {
+  border-color: #8a3b12;
+}
+
+.nav-button:disabled {
+  color: #aaa;
+  cursor: default;
+}
+
+.nav-button:focus-visible,
+.link-button:focus-visible {
+  outline: 3px solid #8a3b12;
+  outline-offset: 2px;
+}
+
+.flashcard-summary {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.flashcard-summary h2:focus {
+  outline: none;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-size: 1.125rem;
+}
+
 /* ---------- Errors ---------- */
 
 .error-message {
