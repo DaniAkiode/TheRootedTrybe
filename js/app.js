@@ -127,6 +127,108 @@ function checkLesson(lesson, levelId, lessonId) {
   return problems;
 }
 
+// ---------- Progress ----------
+// Progress is saved in this browser with localStorage (no accounts), as:
+//
+//   {
+//     "level": "beginner",                              the last level opened
+//     "lessons": {
+//       "beginner/greetings": { "score": 3, "total": 4 }  best quiz score
+//     }
+//   }
+//
+// A lesson counts as completed once its quiz has been finished, whatever the
+// score, so every lesson listed here is a completed one.
+
+const PROGRESS_KEY = `trybal-progress-${LANGUAGE}`;
+
+// Set when the browser won't save (e.g. storage is blocked or full), so
+// progress still works until the page is closed.
+let unsavedProgress = null;
+
+function isObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isValidResult(result) {
+  return (
+    isObject(result) &&
+    Number.isInteger(result.score) &&
+    Number.isInteger(result.total) &&
+    result.total > 0 &&
+    result.score >= 0 &&
+    result.score <= result.total
+  );
+}
+
+// Always reads the saved copy, so two open tabs don't overwrite each other.
+// Anything missing or damaged is ignored rather than breaking the app.
+function loadProgress() {
+  if (unsavedProgress) return unsavedProgress;
+
+  const progress = { level: null, lessons: {} };
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+    if (isObject(saved)) {
+      if (typeof saved.level === "string") progress.level = saved.level;
+      if (isObject(saved.lessons)) {
+        for (const [key, result] of Object.entries(saved.lessons)) {
+          if (isValidResult(result)) progress.lessons[key] = result;
+        }
+      }
+    }
+  } catch (error) {
+    console.warn("Couldn't read saved progress:", error);
+  }
+  return progress;
+}
+
+function saveProgress(progress) {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    unsavedProgress = null;
+  } catch (error) {
+    console.warn("Couldn't save progress:", error);
+    unsavedProgress = progress;
+  }
+}
+
+function resetProgress() {
+  unsavedProgress = null;
+  try {
+    localStorage.removeItem(PROGRESS_KEY);
+  } catch (error) {
+    console.warn("Couldn't reset progress:", error);
+  }
+}
+
+function hasProgress(progress) {
+  return progress.level !== null || Object.keys(progress.lessons).length > 0;
+}
+
+function saveLevel(levelId) {
+  const progress = loadProgress();
+  progress.level = levelId;
+  saveProgress(progress);
+}
+
+// Returns a lesson's best quiz result, or null if it isn't completed.
+function lessonResult(progress, levelId, lessonId) {
+  return progress.lessons[`${levelId}/${lessonId}`] || null;
+}
+
+// Marks a lesson as completed and keeps the best score. Scores are compared as
+// fractions, because a lesson's number of questions can change over time.
+// Returns the best result.
+function saveQuizResult(lesson, score, total) {
+  const progress = loadProgress();
+  const previous = lessonResult(progress, lesson.level, lesson.id);
+  const best = previous && previous.score / previous.total > score / total ? previous : { score, total };
+  progress.lessons[`${lesson.level}/${lesson.id}`] = best;
+  saveProgress(progress);
+  return best;
+}
+
 // ---------- Audio ----------
 // Each word has a play button. Buttons start hidden and are only shown once
 // the recording is confirmed to exist, so lessons with missing audio still
@@ -241,7 +343,23 @@ player.addEventListener("error", () => {
 // load content). The title is used for the browser tab. A screen can also
 // return afterShow(), which runs once its HTML is on the page.
 
-function homeScreen() {
+async function homeScreen() {
+  const progress = loadProgress();
+
+  // Returning learners go straight to their level. If it can't be loaded or no
+  // longer exists, they choose again.
+  const level = progress.level ? await loadLevel(progress.level).catch(() => null) : null;
+
+  const start = level
+    ? `
+        <p><a class="button" href="#/levels/${encodeURIComponent(level.id)}">Continue learning</a></p>
+        <p class="muted">Your level: ${escapeHtml(level.title)} &middot; <a href="#/levels">Change level</a></p>`
+    : `<p><a class="button" href="#/levels">Start learning</a></p>`;
+
+  const reset = hasProgress(progress)
+    ? `<p class="home-reset"><button type="button" class="link-button" data-reset-progress>Reset progress</button></p>`
+    : "";
+
   return {
     title: "Trybal",
     html: `
@@ -249,7 +367,8 @@ function homeScreen() {
         <h1>Trybal</h1>
         <p class="lead">Learn your heritage language.</p>
         <p class="muted">Yoruba lessons, quizzes and flashcards, with audio from native speakers and the cultural meaning behind the words.</p>
-        <p><a class="button" href="#/levels">Start learning</a></p>
+        ${start}
+        ${reset}
       </section>
     `,
   };
@@ -257,6 +376,7 @@ function homeScreen() {
 
 async function levelSelectScreen() {
   const index = await loadIndex();
+  const progress = loadProgress();
 
   const cards = index.levels
     .map(
@@ -264,6 +384,7 @@ async function levelSelectScreen() {
         <li>
           <a class="card" href="#/levels/${encodeURIComponent(level.id)}">
             <span class="card-title">${escapeHtml(level.title)}</span>
+            ${level.id === progress.level ? `<span class="card-status">Your current level</span>` : ""}
             ${level.description ? `<span class="card-text">${escapeHtml(level.description)}</span>` : ""}
           </a>
         </li>
@@ -301,15 +422,27 @@ async function lessonListScreen(levelId) {
     }
   });
 
+  const progress = loadProgress();
+  const completedCount = lessons.filter((lesson) => lessonResult(progress, level.id, lesson.id)).length;
+
+  // The tick and best score shown on a completed lesson's card.
+  const lessonStatus = (lesson) => {
+    const result = lessonResult(progress, level.id, lesson.id);
+    if (!result) return "";
+    return `<span class="card-status"><span aria-hidden="true">✓</span> Completed &middot; Best score: ${result.score} out of ${result.total}</span>`;
+  };
+
   const list =
     lessons.length === 0
       ? `<p class="muted">No lessons here yet. Check back soon.</p>`
-      : `<ul class="card-list">${lessons
+      : `<p class="muted">${completedCount} of ${lessons.length} completed</p>
+        <ul class="card-list">${lessons
           .map(
             (lesson) => `
               <li>
                 <a class="card" href="#/lessons/${encodeURIComponent(level.id)}/${encodeURIComponent(lesson.id)}">
                   <span class="card-title">${escapeHtml(lesson.title)}</span>
+                  ${lessonStatus(lesson)}
                   ${lesson.description ? `<span class="card-text">${escapeHtml(lesson.description)}</span>` : ""}
                 </a>
               </li>
@@ -320,10 +453,14 @@ async function lessonListScreen(levelId) {
   return {
     title: `${level.title} lessons - Trybal`,
     html: `
-      ${backLink("#/levels", "Levels")}
+      <div class="top-links">
+        ${backLink("#/", "Home")}
+        <a class="back-link" href="#/levels">Change level</a>
+      </div>
       <h1>${escapeHtml(level.title)} lessons</h1>
       ${list}
     `,
+    afterShow: () => saveLevel(level.id), // remember it for next time
   };
 }
 
@@ -635,8 +772,9 @@ function showResults() {
   const container = document.getElementById("quiz");
   if (!container || !quiz) return;
 
-  const { score, questions, continueTo } = quiz;
+  const { lesson, score, questions, continueTo } = quiz;
   const total = questions.length;
+  const best = saveQuizResult(lesson, score, total);
   const ratio = score / total;
   const message =
     ratio === 1 ? "Perfect score. Excellent work!" : ratio >= 0.7 ? "Well done!" : "Keep practising. You'll get there!";
@@ -645,6 +783,7 @@ function showResults() {
     <section class="quiz-results">
       <h2 id="quiz-results-heading" tabindex="-1">You got ${score} out of ${total}</h2>
       <p class="lead">${message}</p>
+      <p class="muted"><span aria-hidden="true">✓</span> Lesson completed &middot; Best score: ${best.score} out of ${best.total}</p>
       <div class="button-row">
         <button type="button" class="button button-secondary" data-quiz-retry>Try again</button>
         <a class="button" href="${continueTo.href}">${escapeHtml(continueTo.label)}</a>
@@ -983,6 +1122,15 @@ app.addEventListener("click", (event) => {
   if (event.target.closest("[data-retry]")) {
     event.preventDefault();
     render();
+    return;
+  }
+
+  // "Reset progress" on the home screen.
+  if (event.target.closest("[data-reset-progress]")) {
+    if (window.confirm("Reset your progress? Your completed lessons, quiz scores and level will be cleared. This can't be undone.")) {
+      resetProgress();
+      render();
+    }
     return;
   }
 

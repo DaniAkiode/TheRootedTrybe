@@ -75,7 +75,17 @@ h1:focus {
   font-size: 3rem;
 }
 
+.home-reset {
+  margin-top: 3rem;
+}
+
 /* ---------- Back link ---------- */
+
+.top-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
 
 .back-link {
   display: inline-block;
@@ -137,6 +147,13 @@ h1:focus {
 .card-text {
   display: block;
   color: #555;
+}
+
+.card-status {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2e7d32;
 }
 
 /* ---------- Yoruba text ----------

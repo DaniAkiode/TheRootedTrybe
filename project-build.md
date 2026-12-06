@@ -123,11 +123,11 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** the app remembers where a learner got to, without accounts.
 
-- [ ] Save completed lessons and quiz scores in `localStorage`
-- [ ] Show completed lessons with a tick in the lesson list
-- [ ] Remember the chosen level, so returning users skip the level select screen
-- [ ] Let users change level at any time (so intermediate/advanced learners can skip ahead or go back)
-- [ ] Add a "Reset progress" option
+- [x] Save completed lessons and quiz scores in `localStorage` (a lesson is completed when its quiz is finished, at any score; the best score is kept)
+- [x] Show completed lessons with a tick in the lesson list
+- [x] Remember the chosen level, so returning users skip the level select screen
+- [x] Let users change level at any time (so intermediate/advanced learners can skip ahead or go back)
+- [x] Add a "Reset progress" option
 
 **Done when:** you finish a lesson, close the browser, reopen the site, and your progress is still there.
 
