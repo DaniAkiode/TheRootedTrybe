@@ -125,9 +125,115 @@ function checkLesson(lesson, levelId, lessonId) {
   return problems;
 }
 
+// ---------- Audio ----------
+// Each word has a play button. Buttons start hidden and are only shown once
+// the recording is confirmed to exist, so lessons with missing audio still
+// work (the button just doesn't appear).
+
+const AUDIO_ROOT = `audio/${LANGUAGE}`;
+
+// Audio file names must be simple (e.g. "good-morning.mp3"): no folders,
+// spaces or tone marks.
+const SAFE_AUDIO_NAME = /^[a-z0-9][a-z0-9._-]*$/i;
+
+// Returns the path to an item's recording, or null if it has none.
+function audioPath(lesson, item) {
+  if (typeof item.audio !== "string" || !SAFE_AUDIO_NAME.test(item.audio)) return null;
+  return `${AUDIO_ROOT}/${encodeURIComponent(lesson.level)}/${encodeURIComponent(lesson.id)}/${item.audio}`;
+}
+
+const SPEAKER_ICON = `
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>
+    <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+
+function playButton(src, yoruba) {
+  if (!src) return "";
+  return `
+    <button type="button" class="play-button" data-audio-src="${escapeHtml(src)}"
+            aria-label="Listen: ${escapeHtml(yoruba)}" hidden>
+      ${SPEAKER_ICON}<span class="play-label">Listen</span>
+    </button>`;
+}
+
+// Remembers which recordings exist, so we only check each file once.
+const audioAvailable = new Map();
+
+function checkAudio(src) {
+  if (!audioAvailable.has(src)) {
+    const check = fetch(src, { method: "HEAD" })
+      .then((response) => {
+        const type = response.headers.get("content-type") || "";
+        // Some servers answer a missing file with a web page instead of a 404,
+        // so treat an HTML page as "missing". (Don't require an audio/ type:
+        // `vercel dev` serves .mp3 files as text/plain, and they still play.)
+        return response.ok && !type.startsWith("text/html");
+      })
+      .catch(() => {
+        audioAvailable.delete(src); // network problem: check again next time
+        return false;
+      });
+    audioAvailable.set(src, check);
+  }
+  return audioAvailable.get(src);
+}
+
+// Shows the play button for every recording that exists on the current screen.
+function revealAvailableAudio() {
+  app.querySelectorAll(".play-button[data-audio-src]").forEach(async (button) => {
+    if (await checkAudio(button.dataset.audioSrc)) button.hidden = false;
+  });
+}
+
+// One shared player, so starting a new word stops the previous one.
+const player = new Audio();
+let playingButton = null;
+
+function setPlaying(button) {
+  if (playingButton) playingButton.classList.remove("is-playing");
+  playingButton = button;
+  if (button) button.classList.add("is-playing");
+}
+
+function stopAudio() {
+  player.pause();
+  setPlaying(null);
+}
+
+function playAudio(button) {
+  const src = button.dataset.audioSrc;
+
+  // Tapping the word that is already playing starts it again from the beginning.
+  player.pause();
+  if (!player.src.endsWith(src)) player.src = src;
+  player.currentTime = 0;
+  setPlaying(button);
+
+  player.play().catch((error) => {
+    // AbortError just means another word was tapped before this one started.
+    if (error.name === "AbortError") return;
+    console.warn(`Couldn't play ${src}:`, error);
+    if (playingButton === button) setPlaying(null);
+    button.disabled = true;
+    button.querySelector(".play-label").textContent = "Audio unavailable";
+  });
+}
+
+player.addEventListener("ended", () => setPlaying(null));
+player.addEventListener("error", () => {
+  if (playingButton) {
+    console.warn(`Couldn't load ${playingButton.dataset.audioSrc}`);
+    playingButton.disabled = true;
+    playingButton.querySelector(".play-label").textContent = "Audio unavailable";
+  }
+  setPlaying(null);
+});
+
 // ---------- Screens ----------
 // Each screen returns { title, html } (or a Promise of one, for screens that
-// load content). The title is used for the browser tab.
+// load content). The title is used for the browser tab. A screen can also
+// return afterShow(), which runs once its HTML is on the page.
 
 function homeScreen() {
   return {
@@ -226,9 +332,12 @@ async function lessonScreen(levelId, lessonId) {
     .map(
       (item) => `
         <li class="word-card">
-          <p class="word-yoruba" lang="yo">${escapeHtml(item.yoruba)}</p>
-          <p class="word-english">${escapeHtml(item.english)}</p>
-          ${item.note ? `<p class="word-note">${escapeHtml(item.note)}</p>` : ""}
+          <div class="word-main">
+            <p class="word-yoruba" lang="yo">${escapeHtml(item.yoruba)}</p>
+            <p class="word-english">${escapeHtml(item.english)}</p>
+            ${item.note ? `<p class="word-note">${escapeHtml(item.note)}</p>` : ""}
+          </div>
+          ${playButton(audioPath(lesson, item), item.yoruba)}
         </li>
       `
     )
@@ -255,6 +364,7 @@ async function lessonScreen(levelId, lessonId) {
 
       ${culture}
     `,
+    afterShow: revealAvailableAudio,
   };
 }
 
@@ -310,8 +420,10 @@ function screenForHash(hash) {
 }
 
 function show(screen) {
+  stopAudio();
   app.innerHTML = screen.html;
   document.title = screen.title;
+  if (screen.afterShow) screen.afterShow();
 
   // Move keyboard/screen-reader focus to the new screen's heading,
   // and start at the top of the page.
@@ -347,12 +459,17 @@ async function render() {
   if (thisRender === renderCount) show(screen);
 }
 
-// "Try again" on the error screen re-runs the current screen.
 app.addEventListener("click", (event) => {
+  // "Try again" on the error screen re-runs the current screen.
   if (event.target.closest("[data-retry]")) {
     event.preventDefault();
     render();
+    return;
   }
+
+  // Play buttons next to each word.
+  const playBtn = event.target.closest(".play-button");
+  if (playBtn && !playBtn.disabled) playAudio(playBtn);
 });
 
 window.addEventListener("hashchange", render);

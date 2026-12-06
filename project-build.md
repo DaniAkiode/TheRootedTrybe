@@ -82,9 +82,9 @@ The code stages only need **one** real lesson to start. Everything else can be f
 
 **Goal:** learners can hear every word.
 
-- [ ] Add a play button next to each word/phrase
-- [ ] Play the matching audio file when clicked
-- [ ] Handle a missing audio file gracefully (no crash; button hidden or disabled)
+- [x] Add a play button next to each word/phrase
+- [x] Play the matching audio file when clicked
+- [x] Handle a missing audio file gracefully (no crash; button hidden or disabled)
 
 **Done when:** every word in the sample lesson plays the right recording, on desktop and on a phone.
 
